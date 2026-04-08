@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use LexRAG in your research, please cite it as below."
+title: "LexRAG: Hybrid Legal Retrieval-Augmented Generation with Ablation-Driven Optimization"
+type: software
+authors:
+  - family-names: "Soni"
+    given-names: "Varun"
+    orcid: ""
+repository-code: "https://github.com/varunnnnsonii/LexRAG"
+url: "https://github.com/varunnnnsonii/LexRAG"
+license: MIT
+version: "3.0"
+date-released: "2024-04-06"
+keywords:
+  - retrieval-augmented-generation
+  - legal-nlp
+  - legal-ai
+  - hybrid-retrieval
+  - ablation-study
+  - qlora
+  - fine-tuning
+  - legalbench
+  - bm25
+  - cross-encoder
+abstract: >
+  LexRAG is an end-to-end Retrieval-Augmented Generation system for legal
+  question answering, featuring hybrid retrieval (BM25 + Dense + Graph),
+  QLoRA fine-tuning, cross-encoder reranking, and a rigorous 19-configuration
+  ablation study evaluated on the LegalBench-RAG benchmark. The system achieves
+  18.51% F1 on PrivacyQA, representing a 17.7% improvement over baseline,
+  and reveals key insights including the finding that context formatting
+  outperforms retrieval algorithm changes and that common RAG optimizations
+  can degrade legal retrieval performance.

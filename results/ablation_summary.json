@@ -1,0 +1,81 @@
+{
+  "project": "LexRAG",
+  "version": "v3-FT",
+  "benchmark": "LegalBench-RAG",
+  "dataset": "PrivacyQA",
+  "dataset_stats": {
+    "documents": 7,
+    "characters": 176864,
+    "queries": 194
+  },
+  "models": {
+    "embedder": "BAAI/bge-m3",
+    "embedder_dim": 1024,
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "generator": "google/flan-t5-large",
+    "fine_tuning": "QLoRA 4-bit (r=16, alpha=32)"
+  },
+  "best_configuration": {
+    "chunk_size": 250,
+    "top_k": 5,
+    "pool_size": 100,
+    "retrieval": "BM25 + Dense (RRF, k=60)",
+    "reranking": "cross-encoder",
+    "graph": true,
+    "context_headers": true,
+    "span_refine": false
+  },
+  "best_result": {
+    "precision": 0.1568,
+    "recall": 0.2258,
+    "f1": 0.1851
+  },
+  "baseline_result": {
+    "precision": 0.1517,
+    "recall": 0.1632,
+    "f1": 0.1572
+  },
+  "improvement": {
+    "f1_absolute": 0.0279,
+    "f1_relative": 0.177
+  },
+  "paper_baselines": {
+    "naive": {"precision": 0.0786},
+    "rcts": {"precision": 0.1438}
+  },
+  "ablation_rounds": [
+    {
+      "round": 1,
+      "description": "Baseline + Feature Toggles",
+      "configs": 6,
+      "key_finding": "Context headers [file|pct%] provide +2.13% F1 — largest single gain"
+    },
+    {
+      "round": 2,
+      "description": "Optimized Combinations (No Span Refine)",
+      "configs": 7,
+      "key_finding": "chunk=250, k=4-5, pool=100 is optimal; graph adds +0.14% F1"
+    },
+    {
+      "round": 3,
+      "description": "v3 Deep Optimization (5 Algorithmic Fixes)",
+      "configs": 6,
+      "key_finding": "All 5 'improvements' degraded F1 — simpler pipeline wins"
+    }
+  ],
+  "full_leaderboard": [
+    {"rank": 1, "config": "c250 k5 p100 +Graph", "precision": 0.1568, "recall": 0.2258, "f1": 0.1851},
+    {"rank": 2, "config": "c250 k4 p100",         "precision": 0.1731, "recall": 0.1957, "f1": 0.1837},
+    {"rank": 3, "config": "c250 k5 p120",         "precision": 0.1542, "recall": 0.2235, "f1": 0.1825},
+    {"rank": 4, "config": "FULL k5 pool100",      "precision": 0.1509, "recall": 0.2357, "f1": 0.1840},
+    {"rank": 5, "config": "v3 c250 k5 p80 +Graph","precision": 0.1400, "recall": 0.2575, "f1": 0.1814},
+    {"rank": 6, "config": "c300 k5 p120",         "precision": 0.1426, "recall": 0.2495, "f1": 0.1815}
+  ],
+  "anti_patterns": [
+    "span_merging",
+    "neighbor_expansion",
+    "adaptive_k",
+    "pool_reduction_to_80",
+    "pool_extension_to_120"
+  ]
+}
